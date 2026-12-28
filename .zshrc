@@ -79,7 +79,7 @@ fi
 # Add wisely, as too many plugins slow down shell startup.
 #plugins=(git)
 
-#source $ZSH/oh-my-zsh.sh
+#[[ -r "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
 
 # User configuration
 
@@ -122,7 +122,13 @@ export LC_ALL=es_ES.UTF-8
 export EDITOR="nano"
 
 ### ---------- HOMEBREW ----------
-export PATH="/opt/homebrew/bin:$PATH"
+# Apple Silicon and Intel Homebrew.
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -x /usr/local/bin/brew ]]; then
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+typeset -g DOTFILES_BREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
 
 ### --------- VS Code ----------
 # VS Code Insiders
@@ -131,8 +137,8 @@ export PATH="/Applications/Visual Studio Code - Insiders.app/Contents/Resources/
 ### ---------- NODE ----------
 # nvm
 export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && . "/opt/homebrew/opt/nvm/nvm.sh"
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && . "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+[ -s "${DOTFILES_BREW_PREFIX}/opt/nvm/nvm.sh" ] && . "${DOTFILES_BREW_PREFIX}/opt/nvm/nvm.sh"
+[ -s "${DOTFILES_BREW_PREFIX}/opt/nvm/etc/bash_completion.d/nvm" ] && . "${DOTFILES_BREW_PREFIX}/opt/nvm/etc/bash_completion.d/nvm"
 
 # pnpm (porque npm es lento y yarn meh)
 export PNPM_HOME="$HOME/.pnpm"
@@ -184,56 +190,57 @@ plugins=(
   brew
 )
 
-source $ZSH/oh-my-zsh.sh
+[[ -r "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
 
 ### ---------- AUTOSUGGEST + HIGHLIGHT ----------
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+[[ -r "$DOTFILES_BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && source "$DOTFILES_BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+[[ -r "$DOTFILES_BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && source "$DOTFILES_BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 ### ---------- POWERLEVEL10K ----------
 #[[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
-source ~/powerlevel10k/powerlevel10k.zsh-theme
+
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-source ~/powerlevel10k/powerlevel10k.zsh-theme
+
 
 # Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/cledesmc/.lmstudio/bin"
+export PATH="$PATH:${HOME}/.lmstudio/bin"
 # End of LM Studio CLI section
 
 export PATH="$HOME/.local/bin:$PATH"
 
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init --path)"
-eval "$(pyenv init -)"
-eval "$(pyenv virtualenv-init -)"
+if command -v pyenv >/dev/null 2>&1; then
+  eval "$(pyenv init --path)"
+  eval "$(pyenv init -)"
+  eval "$(pyenv virtualenv-init -)"
+fi
 
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/cledesmc/.docker/completions $fpath)
+fpath=(${HOME}/.docker/completions $fpath)
 autoload -Uz compinit
 compinit
 # End of Docker CLI completions
-source ${HOME}/.ghcup/env
-. $HOME/.ghcup/env
+[[ -r "$HOME/.ghcup/env" ]] && source "$HOME/.ghcup/env"
 
 # pnpm
-export PNPM_HOME="/Users/cledesmc/.pnpm"
+export PNPM_HOME="${HOME}/.pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
 
-# OpenClaw Completion
-source "/Users/cledesmc/.openclaw/completions/openclaw.zsh"
 
 # Added by Antigravity IDE
-export PATH="/Users/cledesmc/.antigravity-ide/antigravity-ide/bin:$PATH"
+export PATH="${HOME}/.antigravity-ide/antigravity-ide/bin:$PATH"
 
 [[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
 export PYTORCH_ENABLE_MPS_FALLBACK=1
-export HF_TOKEN=<HG_TOKEN>
+# Local-only credentials and machine overrides (never committed).
+[[ -r "$HOME/.secrets.zsh" ]] && source "$HOME/.secrets.zsh"
+[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
