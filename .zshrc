@@ -116,7 +116,7 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 
 # Idioma y encoding
 export LANG=es_ES.UTF-8
-export LC_ALL=es_ES.UTF-855
+export LC_ALL=es_ES.UTF-8
 
 # Editor
 export EDITOR="nano"
@@ -128,7 +128,6 @@ export PATH="/opt/homebrew/bin:$PATH"
 # VS Code Insiders
 export PATH="/Applications/Visual Studio Code - Insiders.app/Contents/Resources/app/bin:$PATH"
 
-
 ### ---------- NODE ----------
 # nvm
 export NVM_DIR="$HOME/.nvm"
@@ -138,6 +137,10 @@ export NVM_DIR="$HOME/.nvm"
 # pnpm (porque npm es lento y yarn meh)
 export PNPM_HOME="$HOME/.pnpm"
 export PATH="$PNPM_HOME:$PATH"
+
+### ---------Utils---------
+
+alias httpserve="npx serve ."
 
 ### ---------- DOCKER ----------
 alias d="docker"
@@ -165,7 +168,7 @@ alias cls="clear"
 
 # History infinita (bendita sea)
 HISTSIZE=100000
-SAVEHIST=100000
+	SAVEHIST=100000
 setopt SHARE_HISTORY
 setopt HIST_IGNORE_DUPS
 setopt INC_APPEND_HISTORY
@@ -201,3 +204,36 @@ source ~/powerlevel10k/powerlevel10k.zsh-theme
 export PATH="$PATH:/Users/cledesmc/.lmstudio/bin"
 # End of LM Studio CLI section
 
+export PATH="$HOME/.local/bin:$PATH"
+
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init --path)"
+eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
+
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/cledesmc/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
+source ${HOME}/.ghcup/env
+. $HOME/.ghcup/env
+
+# pnpm
+export PNPM_HOME="/Users/cledesmc/.pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+# OpenClaw Completion
+source "/Users/cledesmc/.openclaw/completions/openclaw.zsh"
+
+# Added by Antigravity IDE
+export PATH="/Users/cledesmc/.antigravity-ide/antigravity-ide/bin:$PATH"
+
+[[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
+export PYTORCH_ENABLE_MPS_FALLBACK=1
+export HF_TOKEN=<HG_TOKEN>

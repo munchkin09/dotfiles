@@ -1,2 +1,15 @@
 [http]
 	version = HTTP/1.1
+[user]
+	email = carlos.developer1983@gmail.com
+	name = Carlos Ledesma
+[fetch]
+	prune = true
+[alias]
+	clean-local-preview = !git fetch --prune && git branch --merged | grep -v \"^\\*\" | sed \"s/^..//\" | grep -v -E \"^(main|develop)$\"
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
