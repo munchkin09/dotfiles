@@ -244,3 +244,9 @@ export PYTORCH_ENABLE_MPS_FALLBACK=1
 # Local-only credentials and machine overrides (never committed).
 [[ -r "$HOME/.secrets.zsh" ]] && source "$HOME/.secrets.zsh"
 [[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+# Navegación inteligente
+eval "$(zoxide init zsh)"
+
+# Búsqueda interactiva y atajos
+source <(fzf --zsh)
