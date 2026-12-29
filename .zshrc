@@ -93,6 +93,9 @@ alias ..='cd ..'
 alias ...='cd ../..'
 alias cls='clear'
 
+alias ll='eza -lah --icons --group-directories-first'
+alias lt='eza --tree --level=2 --icons --git-ignore'
+
 # Interactive navigation and search.
 if (( $+commands[zoxide] )); then eval "$(zoxide init zsh)"; fi
 if (( $+commands[fzf] )); then source <(fzf --zsh); fi
