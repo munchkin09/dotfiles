@@ -1,1 +1,7 @@
 .DS_Store
+.env
+.env.*
+.secrets.zsh
+.zshrc.local
+*.pem
+*.key

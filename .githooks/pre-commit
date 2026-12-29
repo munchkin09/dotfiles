@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo "Gitleaks is required. Run brew install gitleaks."
+    exit 1
+fi
+
+gitleaks git --staged --redact
